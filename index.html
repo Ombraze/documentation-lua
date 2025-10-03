@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation Lua pour Roblox Studio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #3498db;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin: 8px 0;
+        }
+
+        .sidebar ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .sidebar ul li a:hover {
+            background: #34495e;
+            color: #3498db;
+            padding-left: 20px;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .section h3 {
+            font-size: 24px;
+            color: #34495e;
+            margin: 30px 0 15px;
+        }
+
+        .section h4 {
+            font-size: 18px;
+            color: #555;
+            margin: 20px 0 10px;
+        }
+
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .keyword {
+            color: #c678dd;
+        }
+
+        .string {
+            color: #98c379;
+        }
+
+        .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+
+        .function {
+            color: #61afef;
+        }
+
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .tip-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .badge-server {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-client {
+            background: #007bff;
+            color: white;
+        }
+
+        .badge-both {
+            background: #6f42c1;
+            color: white;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h2>📚 Navigation</h2>
+            <ul>
+                <li><a href="#intro">Introduction</a></li>
+                <li><a href="#structure">Structure de Base</a></li>
+                <li><a href="#variables">Variables & Types</a></li>
+                <li><a href="#operateurs">Opérateurs</a></li>
+                <li><a href="#controle">Structures de Contrôle</a></li>
+                <li><a href="#fonctions">Fonctions</a></li>
+                <li><a href="#api">API Roblox</a></li>
+                <li><a href="#types-roblox">Types Roblox</a></li>
+                <li><a href="#evenements">Événements</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#joueurs">Gestion des Joueurs</a></li>
+                <li><a href="#ui">Interface Utilisateur</a></li>
+                <li><a href="#replication">Réplication</a></li>
+                <li><a href="#bonnes-pratiques">Bonnes Pratiques</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="header">
+                <h1>🎮 Documentation Lua pour Roblox Studio</h1>
+                <p>Guide complet pour maîtriser la programmation Lua dans Roblox Studio</p>
+            </div>
+
+            <section id="intro" class="section">
+                <h2>Introduction</h2>
+                <p>Lua est un langage de script léger et puissant utilisé par Roblox pour créer des jeux interactifs. Dans Roblox Studio, Lua permet de contrôler le comportement des objets, créer des interactions, gérer la physique, et bien plus encore.</p>
+                
+                <div class="info-box">
+                    <strong>💡 Pourquoi Lua ?</strong><br>
+                    Lua est choisi pour sa simplicité, sa rapidité et sa facilité d'intégration. C'est un excellent langage pour débuter la programmation tout en offrant des fonctionnalités avancées.
+                </div>
+            </section>
+
+            <section id="structure" class="section">
+                <h2>Structure de Base</h2>
+                
+                <h3>Les Types de Scripts</h3>
+                
+                <h4>Script <span class="badge badge-server">Serveur</span></h4>
+                <p>S'exécute côté serveur et peut modifier le jeu pour tous les joueurs. Placé dans ServerScriptService, Workspace, ou dans des objets physiques.</p>
+                
+                <h4>LocalScript <span class="badge badge-client">Client</span></h4>
+                <p>S'exécute côté client, uniquement pour le joueur concerné. Utilisé pour les interfaces utilisateur, les contrôles de caméra, ou les effets visuels locaux.</p>
+                
+                <h4>ModuleScript <span class="badge badge-both">Les Deux</span></h4>
+                <p>Contient du code réutilisable qui peut être importé par d'autres scripts via require().</p>
+
+                <h3>Commentaires</h3>
+                <div class="code-block">
+<span class="comment">-- Ceci est un commentaire sur une ligne</span>
+
+<span class="comment">--[[
+    Ceci est un commentaire
+    sur plusieurs lignes
+--]]</span>
+                </div>
+            </section>
+
+            <section id="variables" class="section">
+                <h2>Variables et Types de Données</h2>
+                
+                <h3>Déclaration de Variables</h3>
+                <div class="code-block">
+<span class="keyword">local</span> maVariable = <span class="string">10</span>  <span class="comment">-- Variable locale (recommandé)</span>
+variableGlobale = <span class="string">20</span>   <span class="comment">-- Variable globale (à éviter)</span>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Attention :</strong> Utilisez toujours des variables locales avec le mot-clé <code>local</code>. Les variables globales peuvent causer des conflits et ralentir votre jeu.
+                </div>
+
+                <h3>Types de Données</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Exemple</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>nil</strong></td>
+                            <td>Absence de valeur</td>
+                            <td><code>local x = nil</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>boolean</strong></td>
+                            <td>Vrai ou faux</td>
+                            <td><code>local actif = true</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>number</strong></td>
+                            <td>Nombres entiers ou décimaux</td>
+                            <td><code>local age = 25</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>string</strong></td>
+                            <td>Chaînes de caractères</td>
+                            <td><code>local nom = "Jean"</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>table</strong></td>
+                            <td>Tableaux et dictionnaires</td>
+                            <td><code>local t = {1, 2, 3}</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>function</strong></td>
+                            <td>Fonctions</td>
+                            <td><code>local f = function() end</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Tables</h3>
+                <p>Les tables sont la structure de données principale de Lua. Elles sont extrêmement polyvalentes.</p>
+                
+                <div class="code-block">
+<span class="comment">-- Tableau indexé (commence à 1)</span>
+<span class="keyword">local</span> fruits = {<span class="string">"pomme"</span>, <span class="string">"banane"</span>, <span class="string">"orange"</span>}
+<span class="function">print</span>(fruits[<span class="string">1</span>])  <span class="comment">-- Affiche "pomme"</span>
+
+<span class="comment">-- Dictionnaire (table associative)</span>
+<span class="keyword">local</span> joueur = {
+    nom = <span class="string">"Alice"</span>,
+    niveau = <span class="string">15</span>,
+    vie = <span class="string">100</span>
+}
+<span class="function">print</span>(joueur.nom)  <span class="comment">-- Affiche "Alice"</span>
+
+<span class="comment">-- Opérations sur les tables</span>
+<span class="function">table.insert</span>(fruits, <span class="string">"fraise"</span>)  <span class="comment">-- Ajoute à la fin</span>
+<span class="function">table.remove</span>(fruits, <span class="string">1</span>)  <span class="comment">-- Supprime le premier élément</span>
+
+<span class="comment">-- Parcourir une table</span>
+<span class="keyword">for</span> i, fruit <span class="keyword">in</span> <span class="function">ipairs</span>(fruits) <span class="keyword">do</span>
+    <span class="function">print</span>(i, fruit)
+<span class="keyword">end</span>
+                </div>
+            </section>
+
+            <section id="operateurs" class="section">
+                <h2>Opérateurs</h2>
+                
+                <h3>Opérateurs Arithmétiques</h3>
+                <table>
+                    <tr>
+                        <th>Opérateur</th>
+                        <th>Description</th>
+                        <th>Exemple</th>
+                    </tr>
+                    <tr>
+                        <td><code>+</code></td>
+                        <td>Addition</td>
+                        <td><code>10 + 5 = 15</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>-</code></td>
+                        <td>Soustraction</td>
+                        <td><code>10 - 5 = 5</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>*</code></td>
+                        <td>Multiplication</td>
+                        <td><code>10 * 5 = 50</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>/</code></td>
+                        <td>Division</td>
+                        <td><code>10 / 5 = 2</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>%</code></td>
+                        <td>Modulo (reste)</td>
+                        <td><code>10 % 3 = 1</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>^</code></td>
+                        <td>Puissance</td>
+                        <td><code>2 ^ 3 = 8</code></td>
+                    </tr>
+                </table>
+
+                <h3>Opérateurs de Comparaison</h3>
+                <div class="code-block">
+==  <span class="comment">-- Égal à</span>
+~=  <span class="comment">-- Différent de</span>
+&lt;   <span class="comment">-- Inférieur à</span>
+&gt;   <span class="comment">-- Supérieur à</span>
+&lt;=  <span class="comment">-- Inférieur ou égal à</span>
+&gt;=  <span class="comment">-- Supérieur ou égal à</span>
+                </div>
+
+                <h3>Opérateurs Logiques</h3>
+                <div class="code-block">
+<span class="keyword">and</span>  <span class="comment">-- ET logique</span>
+<span class="keyword">or</span>   <span class="comment">-- OU logique</span>
+<span class="keyword">not</span>  <span class="comment">-- NON logique</span>
+
+<span class="keyword">local</span> resultat = <span class="keyword">true</span> <span class="keyword">and</span> <span class="keyword">false</span>  <span class="comment">-- false</span>
+<span class="keyword">local</span> autre = <span class="keyword">true</span> <span class="keyword">or</span> <span class="keyword">false</span>      <span class="comment">-- true</span>
+                </div>
+            </section>
+
+            <section id="controle" class="section">
+                <h2>Structures de Contrôle</h2>
+                
+                <h3>Conditions if/else</h3>
+                <div class="code-block">
+<span class="keyword">local</span> score = <span class="string">85</span>
+
+<span class="keyword">if</span> score &gt;= <span class="string">90</span> <span class="keyword">then</span>
+    <span class="function">print</span>(<span class="string">"Excellent"</span>)
+<span class="keyword">elseif</span> score &gt;= <span class="string">70</span> <span class="keyword">then</span>
+    <span class="function">print</span>(<span class="string">"Bien"</span>)
+<span class="keyword">elseif</span> score &gt;= <span class="string">50</span> <span class="keyword">then</span>
+    <span class="function">print</span>(<span class="string">"Passable"</span>)
+<span class="keyword">else</span>
+    <span class="function">print</span>(<span class="string">"Insuffisant"</span>)
+<span class="keyword">end</span>
+                </div>
+
+                <h3>Boucle while</h3>
+                <div class="code-block">
+<span class="keyword">local</span> compteur = <span class="string">0</span>
+<span class="keyword">while</span> compteur &lt; <span class="string">5</span> <span class="keyword">do</span>
+    <span class="function">print</span>(compteur)
+    compteur = compteur + <span class="string">1</span>
+<span class="keyword">end</span>
+                </div>
+
+                <h3>Boucle for</h3>
+                <div class="code-block">
+<span class="comment">-- Boucle numérique</span>
+<span class="keyword">for</span> i = <span class="string">1</span>, <span class="string">10</span> <span class="keyword">do</span>
+    <span class="function">print</span>(i)
+<span class="keyword">end</span>
+
+<span class="comment">-- Compte à rebours</span>
+<span class="keyword">for</span> i = <span class="string">10</span>, <span class="string">1</span>, <span class="string">-1</span> <span class="keyword">do</span>
+    <span class="function">print</span>(i)
+<span class="keyword">end</span>
+
+<span class="comment">-- Parcourir un tableau</span>
+<span class="keyword">local</span> couleurs = {<span class="string">"rouge"</span>, <span class="string">"vert"</span>, <span class="string">"bleu"</span>}
+<span class="keyword">for</span> index, couleur <span class="keyword">in</span> <span class="function">ipairs</span>(couleurs) <span class="keyword">do</span>
+    <span class="function">print</span>(index, couleur)
+<span class="keyword">end</span>
+                </div>
+            </section>
+
+            <section id="fonctions" class="section">
+                <h2>Fonctions</h2>
+                
+                <h3>Déclaration et Appel</h3>
+                <div class="code-block">
+<span class="keyword">local</span> <span class="keyword">function</span> <span class="function">direBonjour</span>(nom)
+    <span class="function">print</span>(<span class="string">"Bonjour "</span> .. nom .. <span class="string">"!"</span>)
+<span class="keyword">end</span>
+
+<span class="function">direBonjour</span>(<span class="string">"Marie"</span>)
+                </div>
+
+                <h3>Valeurs de Retour</h3>
+                <div class="code-block">
+<span class="keyword">local</span> <span class="keyword">function</span> <span class="function">calculer</span>(a, b)
+    <span class="keyword">local</span> somme = a + b
+    <span class="keyword">local</span> produit = a * b
+    <span class="keyword">return</span> somme, produit
+<span class="keyword">end</span>
+
+<span class="keyword">local</span> s, p = <span class="function">calculer</span>(<span class="string">5</span>, <span class="string">3</span>)
+<span class="function">print</span>(s, p)  <span class="comment">-- Affiche 8  15</span>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Astuce :</strong> Lua permet de retourner plusieurs valeurs depuis une fonction, ce qui est très pratique pour retourner des résultats multiples sans utiliser de tables.
+                </div>
+            </section>
+
+            <section id="api" class="section">
+                <h2>L'API Roblox</h2>
+                
+                <h3>L'Arbre d'Instances</h3>
+                <p>Roblox organise tout en une hiérarchie d'objets appelés Instances. Voici les principaux conteneurs :</p>
+                
+                <table>
+                    <tr>
+                        <th>Service</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Workspace</strong></td>
+                        <td>Contient tous les objets 3D visibles dans le jeu</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Players</strong></td>
+                        <td>Contient tous les joueurs connectés</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ReplicatedStorage</strong></td>
+                        <td>Stockage partagé entre serveur et clients</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ServerStorage</strong></td>
+                        <td>Stockage côté serveur uniquement</td>
+                    </tr>
+                    <tr>
+                        <td><strong>StarterGui</strong></td>
+                        <td>Interfaces utilisateur copiées aux joueurs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lighting</strong></td>
+                        <td>Contrôle l'éclairage et l'atmosphère</td>
+                    </tr>
+                </table>
+
+                <h3>Accéder aux Instances</h3>
+                <div class="code-block">
+<span class="comment">-- Accès aux services</span>
+<span class="keyword">local</span> workspace = game.Workspace
+<span class="keyword">local</span> players = game:GetService(<span class="string">"Players"</span>)
+
+<span class="comment">-- Recherche d'enfants</span>
+<span class="keyword">local</span> part = workspace:FindFirstChild(<span class="string">"MaPart"</span>)
+
+<span class="comment">-- Attendre qu'un objet existe</span>
+<span class="keyword">local</span> monObjet = workspace:WaitForChild(<span class="string">"MonObjet"</span>)
+                </div>
+
+                <h3>Créer et Modifier des Objets</h3>
+                <div class="code-block">
+<span class="comment">-- Créer une nouvelle part</span>
+<span class="keyword">local</span> part = Instance.new(<span class="string">"Part"</span>)
+part.Size = Vector3.new(<span class="string">10</span>, <span class="string">2</span>, <span class="string">10</span>)
+part.Position = Vector3.new(<span class="string">0</span>, <span class="string">10</span>, <span class="string">0</span>)
+part.BrickColor = BrickColor.new(<span class="string">"Bright red"</span>)
+part.Material = Enum.Material.Neon
+part.Anchored = <span class="keyword">true</span>
+part.Parent = workspace
+
+<span class="comment">-- Cloner un objet</span>
+<span class="keyword">local</span> copie = part:Clone()
+copie.Parent = workspace
+
+<span class="comment">-- Détruire un objet</span>
+part:Destroy()
+                </div>
+            </section>
+
+            <section id="types-roblox" class="section">
+                <h2>Types de Données Roblox</h2>
+                
+                <h3>Vector3</h3>
+                <p>Représente une position ou une taille en 3D (x, y, z)</p>
+                <div class="code-block">
+<span class="keyword">local</span> position = Vector3.new(<span class="string">10</span>, <span class="string">5</span>, <span class="string">20</span>)
+<span class="keyword">local</span> taille = Vector3.new(<span class="string">4</span>, <span class="string">8</span>, <span class="string">2</span>)
+
+<span class="comment">-- Opérations</span>
+<span class="keyword">local</span> somme = position + Vector3.new(<span class="string">5</span>, <span class="string">0</span>, <span class="string">0</span>)
+<span class="keyword">local</span> magnitude = position.Magnitude
+
+<span class="comment">-- Vecteurs prédéfinis</span>
+Vector3.zero     <span class="comment">-- (0, 0, 0)</span>
+Vector3.one      <span class="comment">-- (1, 1, 1)</span>
+Vector3.xAxis    <span class="comment">-- (1, 0, 0)</span>
+                </div>
+
+                <h3>CFrame</h3>
+                <p>Représente une position ET une orientation dans l'espace 3D</p>
+                <div class="code-block">
+<span class="comment">-- Créer un CFrame</span>
+<span class="keyword">local</span> cf = CFrame.new(<span class="string">0</span>, <span class="string">10</span>, <span class="string">0</span>)
+
+<span class="comment">-- Appliquer à une part</span>
+part.CFrame = CFrame.new(<span class="string">10</span>, <span class="string">5</span>, <span class="string">0</span>)
+
+<span class="comment">-- Rotation (en radians)</span>
+<span class="keyword">local</span> rotation = CFrame.Angles(math.rad(<span class="string">45</span>), <span class="string">0</span>, <span class="string">0</span>)
+part.CFrame = cf * rotation
+
+<span class="comment">-- Déplacement relatif</span>
+part.CFrame = part.CFrame * CFrame.new(<span class="string">0</span>, <span class="string">5</span>, <span class="string">0</span>)
+                </div>
+
+                <h3>Color3</h3>
+                <div class="code-block">
+<span class="keyword">local</span> rouge = Color3.new(<span class="string">1</span>, <span class="string">0</span>, <span class="string">0</span>)
+<span class="keyword">local</span> vert = Color3.fromRGB(<span class="string">0</span>, <span class="string">255</span>, <span class="string">0</span>)
+<span class="keyword">local</span> bleu = Color3.fromHSV(<span class="string">0.6</span>, <span class="string">1</span>, <span class="string">1</span>)
+
+part.Color = Color3.fromRGB(<span class="string">128</span>, <span class="string">0</span>, <span class="string">255</span>)
+                </div>
+            </section>
+
+            <section id="evenements" class="section">
+                <h2>Événements (Events)</h2>
+                <p>Les événements permettent de réagir à des actions dans le jeu.</p>
+                
+                <h3>Événement Touched</h3>
+                <div class="code-block">
+<span class="keyword">local</span> part = workspace.MaPart
+
+part.Touched:Connect(<span class="keyword">function</span>(otherPart)
+    <span class="function">print</span>(<span class="string">"Touché par:"</span>, otherPart.Name)
+    
+    <span class="comment">-- Vérifier si c'est un joueur</span>
+    <span class="keyword">local</span> humanoid = otherPart.Parent:FindFirstChild(<span class="string">"Humanoid"</span>)
+    <span class="keyword">if</span> humanoid <span class="keyword">then</span>
+        humanoid:TakeDamage(<span class="string">10</span>)
+    <span class="keyword">end</span>
+<span class="keyword">end</span>)
+                </div>
+
+                <h3>Événements Courants</h3>
+                <table>
+                    <tr>
+                        <th>Événement</th
